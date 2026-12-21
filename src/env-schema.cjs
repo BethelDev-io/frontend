@@ -46,7 +46,7 @@ const serverEnvSchema = z.object({
 
 const clientEnvSchema = z.object({
   NEXT_PUBLIC_API_URL: z.string().min(1).url().optional(),
-  NEXT_PUBLIC_BACKEND_URL: z.string().min(1).url(),
+  NEXT_PUBLIC_BACKEND_URL: z.string().min(1).url().optional(),
   NEXT_PUBLIC_STELLAR_NETWORK: z.enum(["testnet", "mainnet"]).optional(),
   NEXT_PUBLIC_STELLAR_TESTNET_CONTRACT_ID: contractId,
   NEXT_PUBLIC_STELLAR_MAINNET_CONTRACT_ID: contractId,
@@ -80,6 +80,14 @@ const clientEnvSchema = z.object({
 const envSchema = serverEnvSchema
   .merge(clientEnvSchema)
   .superRefine((env, context) => {
+    if (!env.NEXT_PUBLIC_BACKEND_URL) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["NEXT_PUBLIC_BACKEND_URL"],
+        message: "is required",
+      });
+    }
+
     if (env.NODE_ENV !== "production") return;
 
     if (!env.NEXT_PUBLIC_API_URL) {
