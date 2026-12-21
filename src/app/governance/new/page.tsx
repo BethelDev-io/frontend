@@ -29,6 +29,13 @@ const UNSET_THRESHOLDS: ThresholdState = {
   proposalThreshold: 0n,
 };
 
+/**
+ * Minimum voting period enforced by the governor contract, as documented in
+ * `docs/governance-proposal-wizard.md`.  Kept in sync with that document so
+ * the wizard can reject too-short periods before the wallet prompt.
+ */
+const MIN_VOTING_PERIOD_SECONDS = 60 * 60 * 24; // 1 day
+
 export default function NewProposalPage() {
   // Defaults to "not connected" until the app shell wraps this route in a
   // ProposalSignerProvider — see _components/wallet.tsx.
@@ -78,6 +85,7 @@ export default function NewProposalPage() {
         proposer={address}
         thresholdState={UNSET_THRESHOLDS}
         governorContractId={governorContractId}
+        minVotingPeriodSeconds={MIN_VOTING_PERIOD_SECONDS}
         contractIds={{
           market: governableContractIds.market,
           vault: governableContractIds.vault,

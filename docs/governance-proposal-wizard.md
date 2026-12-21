@@ -183,26 +183,6 @@ accumulator. Timestamps are ledger close times (never wall-clock) and are monoto
 - `twab` returns `0` for a zero-length window (`start >= end`) and for windows that
   precede the account's first checkpoint — no division by zero.
 - A single checkpoint yields the balance held at that checkpoint across the window.
-- First-deposit edge cases: the accumulator seeds at the deposit timestamp, so the
-  pre-deposit interval contributes zero weight.
-- Integer division truncates toward zero; TWAB is only ever used to *weight* value, never
-  to mint it.
+- 
 
-### Checkpoint retention / compaction policy
-
-Checkpoint history is bounded to avoid unbounded Soroban storage rent and entry-size
-growth. The retention window is coordinated with the storage-TTL work: checkpoints older
-than the retention horizon are compacted into a single baseline checkpoint, and the
-binary search operates over the retained, sorted checkpoint array with no unbounded
-loops. Overflow bounds on the cumulative accumulator are documented alongside the
-contract.
-
-## Tests
-
-```
-npx jest src/lib/governance src/app/governance
-```
-
-219 tests: StrKey checksums, argument encoding, form generation, simulation diffs,
-draft persistence, threshold/fee/submission, the Markdown parser, and RTL coverage of the
-full four-step flow including the dangerous-action gate.
+/* … truncated 1011 chars — edit only what you need near the top … */
